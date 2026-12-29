@@ -9,6 +9,11 @@ const colors=['#3576d8','#9e62cf','#159e8b','#eb873a','#df6083'];
 const ocrNames=['English','Hindi','Kannada','Tamil','Telugu'],ocrValues=[.05,.25,1.33,4.65,.32];
 const nodes=[['Input links','Videos · playlists · channels',25,90],['Resolve video IDs','Parse links · paginate lists',235,90],['Fetch metadata','YouTube API · up to 50 IDs',445,90],['Read video fields','Title · views · duration',445,210],['Apply filters','Dates · duration · duplicates',235,210],['Write to Sheets','Rows · status · retry/resume',25,210]];
 const covers={
+hr:{label:'Exit share by overtime status · 1,470 fictional employees',alt:'With overtime 30.53%, without overtime 10.44%',svg:frame(
+ titles('EMPLOYEE ATTRITION','Share of employees who left · IBM sample')+
+ '<path class="cover-grid" d="M60 80H590 M60 140H590 M60 200H590 M60 260H590"/>'+
+ [30,20,10,0].map((n,i)=>label(17,85+i*60,n+'%','#43546a',16)).join('')+
+ [30.53,10.44].map((n,i)=>{const x=147+i*255,y=260-n*6;return '<rect class="cover-bar" x="'+x+'" y="'+y+'" width="110" height="'+n*6+'" fill="'+['#087767','#3576d8'][i]+'"/>'+label(x+11,y+31,n+'%','#fff',23)+label(x-13,293,i?'No overtime':'Overtime','#263e54',21)+label(x-13,322,i?'110 of 1,054':'127 of 416','#485d71',18)}).join(''))},
 movies:{label:'Animated model evaluation · saved validation results',alt:'Recommendation model validation scores across training epochs',svg:frame(titles('FRAMELIGHT / MODEL TRAINING','Validation NDCG@20 · higher is better')+grid+line('M60 250L168 177L276 147L384 118L492 96L600 102','#3576d8')+line('M60 217L168 214L276 204L384 184L492 170L600 151','#e4753c')+label(60,294,'Epoch 5')+label(525,294,'Epoch 30')+label(60,330,'● BPR MF','#3576d8')+label(235,330,'● LightGCN','#ce602e'))},
 ocr:{label:'Character error rate (%) · synthetic printed-document evaluation',alt:'OCR character error percentages by full language name: English 0.05%, Hindi 0.25%, Kannada 1.33%, Tamil 4.65%, Telugu 0.32%',svg:frame(titles('MULTILINGUAL OCR / LANGUAGE RESULTS','Character error rate (%) · lower is better')+grid+ocrValues.map((v,i)=>{const x=87+i*108,h=v/5*175;return `<g class="cover-bar"><rect x="${x}" y="${260-h}" width="42" height="${h}" fill="${colors[i]}" rx="4"/></g><text x="${x+21}" y="${244-h}" text-anchor="middle" fill="#414b5d" font-size="17" font-weight="600">${v.toFixed(2)}%</text><text x="${x+21}" y="291" text-anchor="middle" fill="#49556a" font-size="15">${ocrNames[i]}</text>`}).join('')+label(60,332,'Saved Tesseract raw_psm6 test results', '#657184',13))},
 flow:{label:'Extraction workflow · YouTube Data API → Google Sheets',alt:'Six-step YouTube metadata extraction workflow: input links, resolve video IDs, fetch metadata, read fields, apply filters, write to Google Sheets',svg:frame(titles('YOUTUBE DATA TOOLKIT / HOW IT WORKS','Public metadata → clean, organised spreadsheet rows')+'<path d="M200 130H235 M410 130H445 M530 170V210 M445 250H410 M235 250H200" stroke="#95a4b7" stroke-width="2" fill="none"/>'+nodes.map((n,i)=>`<g><rect x="${n[2]}" y="${n[3]}" width="170" height="82" rx="12" fill="${['#e5efff','#efe4fa','#e1f1ea','#fcebdc','#fbe4e9','#e5efff'][i]}" stroke="${colors[i%5]}" stroke-opacity=".5"/>${label(n[2]+12,n[3]+23,`0${i+1}`,colors[i%5],11)}${label(n[2]+12,n[3]+44,n[0],'#26364c',15)}${label(n[2]+12,n[3]+65,n[1],'#566174',10)}</g>`).join('')+'<circle class="cover-packet" r="4" cx="210" cy="130" fill="#ed8644"/>'+label(30,337,'API batching · progress tracking · pause and resume','#657184',12))},
@@ -16,15 +21,29 @@ weather:{label:'Saved October 2026 evaluation · mean absolute error (°C)',alt:
 };
 function start(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');const controllers=[];
- document.querySelectorAll('#project-gallery .gallery-card').forEach(card=>{
+ const gallery=document.querySelector('#project-gallery');
+ if(!gallery)return;
+ const movie=gallery.querySelector('.movies')?.closest('article');
+ if(movie&&!gallery.querySelector('.hr'))movie.insertAdjacentHTML('afterend',`
+ <article class="gallery-card"><a class="gallery-art media-art hr" href="./hr-attrition/"></a>
+ <p class="media-caption"></p><div class="gallery-body"><div class="section-tag">DATA ANALYTICS · HR</div>
+ <h3>Employee Attrition</h3><p>Compare exit rates across job roles, pay bands and overtime schedules for 1,470 employees.</p>
+ <div class="project-stack"><span>Excel</span><span>SQL</span><span>Google Data Studio</span></div>
+ <details class="case-study"><summary>View details <span>+</span></summary><div class="case-content"><h4>Where was the gap largest?</h4><p>In Sales, 48 of 128 employees working overtime left, compared with 44 of 318 without overtime. The fictional data shows an association, but does not establish why employees left.</p>
+ <a href="./hr-attrition/">Explore dashboard ↗</a> <a href="https://github.com/Kirtibhanu07/Kirtibhanu07.github.io/tree/main/hr-attrition" target="_blank" rel="noreferrer">Source and SQL ↗</a></div></details></div></article>`);
+ const cards=gallery.querySelectorAll('.gallery-card');
+ cards.forEach((card,index)=>{
  const art=card.querySelector('.gallery-art');if(!art)return;const key=Object.keys(covers).find(k=>art.classList.contains(k));const cover=covers[key];if(!cover)return;
- art.innerHTML=cover.svg+'<span class="image-expand" aria-hidden="true">↗</span>';art.classList.add('cream-cover');art.setAttribute('aria-label',cover.alt+' — open repository');
+ art.innerHTML=cover.svg+'<span class="image-expand" aria-hidden="true">↗</span>';art.classList.add('cream-cover');art.setAttribute('aria-label',cover.alt+(key==='hr'?' — open dashboard':' — open repository'));
  card.querySelector('.media-caption').textContent=cover.label;
  if(key==='weather'){
- art.href=repo;art.removeAttribute('download');art.setAttribute('aria-label',cover.alt+' — open repository');card.setAttribute('aria-label','4 of 4: India Weather Lab');card.querySelector('h3').textContent='India Weather Lab';card.querySelector('.gallery-body>p').textContent='Evaluate and correct next-day temperature forecasts for Delhi, Mumbai and Bengaluru.';
+ art.href=repo;art.removeAttribute('download');art.setAttribute('aria-label',cover.alt+' — open repository');card.querySelector('h3').textContent='India Weather Lab';card.querySelector('.gallery-body>p').textContent='Evaluate and correct next-day temperature forecasts for Delhi, Mumbai and Bengaluru.';
  card.querySelector('.project-stack').innerHTML=['Python','Scikit-learn','FastAPI','Streamlit'].map(x=>`<span>${x}</span>`).join('');
  const detail=card.querySelector('.case-content');detail.innerHTML='<h4>Local temperature forecast correction</h4><p>Pairs NOAA station observations with archived ECMWF forecasts supplied through Open-Meteo. Chronological training selects boosted trees for Delhi and Ridge regression for Mumbai and Bengaluru. Includes FastAPI, Streamlit and a browser dashboard. Saved October 2026 results cover 39, 43 and 43 matched outcomes: persistence performs better in Delhi and Mumbai. These are exploratory results, not a guarantee of live forecast accuracy.</p><a href="'+repo+'" target="_blank" rel="noreferrer">Source &amp; evaluation ↗</a>';
  }
+ const tags={movies:'DATA SCIENCE · RECOMMENDATIONS',ocr:'DATA SCIENCE · OCR',flow:'DATA ANALYTICS · AUTOMATION',weather:'DATA SCIENCE · FORECASTING'};
+ if(tags[key])card.querySelector('.section-tag').textContent=tags[key];
+ card.setAttribute('aria-label',(index+1)+' of '+cards.length+': '+card.querySelector('h3').textContent);
  let animations=[],visible=false;
  function stop(){animations.forEach(a=>a.revert());animations=[];}
  function sync(){if(reduced.matches){stop();return}if(!visible||document.hidden){animations.forEach(a=>a.pause());return}if(!animations.length){const paths=art.querySelectorAll('.cover-line'),bars=art.querySelectorAll('.cover-bar'),packet=art.querySelector('.cover-packet');
