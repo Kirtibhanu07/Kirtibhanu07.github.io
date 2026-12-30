@@ -9,6 +9,7 @@ const colors=['#3576d8','#9e62cf','#159e8b','#eb873a','#df6083'];
 const ocrNames=['English','Hindi','Kannada','Tamil','Telugu'],ocrValues=[.05,.25,1.33,4.65,.32];
 const nodes=[['Input links','Videos · playlists · channels',25,90],['Resolve video IDs','Parse links · paginate lists',235,90],['Fetch metadata','YouTube API · up to 50 IDs',445,90],['Read video fields','Title · views · duration',445,210],['Apply filters','Dates · duration · duplicates',235,210],['Write to Sheets','Rows · status · retry/resume',25,210]];
 const covers={
+sales:{label:'Gross margin by sales channel · AdventureWorks',alt:'Internet margin 41.15%, reseller margin 0.58%',svg:frame(titles('ADVENTUREWORKS','Gross margin by channel')+'<path class="cover-grid" d="M65 100H586 M65 190H586 M65 280H586"/>'+[41.15,.58].map((v,i)=>{const x=126+238*i,y=280-4*v;return '<rect class="cover-bar" x="'+x+'" y="'+y+'" width="120" height="'+4*v+'" fill="'+['#087767','#3576d8'][i]+'"/>'+label(x+18,y-10,v.toFixed(2)+'%','#173650',23)+label(x+18,314,i?'Reseller':'Internet','#173650',21)}).join(''))},
 hr:{label:'Exit share by overtime status · 1,470 fictional employees',alt:'With overtime 30.53%, without overtime 10.44%',svg:frame(
  titles('EMPLOYEE ATTRITION','Share of employees who left · IBM sample')+
  '<path class="cover-grid" d="M60 80H590 M60 140H590 M60 200H590 M60 260H590"/>'+
@@ -31,10 +32,11 @@ function start(){
  <div class="project-stack"><span>Excel</span><span>SQL</span><span>Google Data Studio</span></div>
  <details class="case-study"><summary>View details <span>+</span></summary><div class="case-content"><h4>Where was the gap largest?</h4><p>In Sales, 48 of 128 employees working overtime left, compared with 44 of 318 without overtime. The fictional data shows an association, but does not establish why employees left.</p>
  <a href="./hr-attrition/">Explore dashboard ↗</a> <a href="https://github.com/Kirtibhanu07/Kirtibhanu07.github.io/tree/main/hr-attrition" target="_blank" rel="noreferrer">Source and SQL ↗</a></div></details></div></article>`);
+ if(!gallery.querySelector('.sales'))gallery.insertAdjacentHTML('beforeend',`<article class="gallery-card"><a class="gallery-art media-art sales" href="./adventureworks/"></a><p class="media-caption"></p><div class="gallery-body"><div class="section-tag">DATA ANALYTICS · SALES</div><h3>AdventureWorks Sales</h3><p>Explore why resellers generated 73% of revenue but just 4% of gross profit.</p><div class="project-stack"><span>Excel</span><span>SQL</span><span>Python</span></div><details class="case-study"><summary>View details <span>+</span></summary><div class="case-content"><h4>Where did margins fall?</h4><p>Reseller bike sales generated a gross loss of nearly 991,000 across the sample period. Filter by channel and product category to compare performance.</p><a href="./adventureworks/">Explore dashboard ↗</a> <a href="https://github.com/Kirtibhanu07/Kirtibhanu07.github.io/tree/main/adventureworks">Workbook and SQL ↗</a></div></details></div></article>`);
  const cards=gallery.querySelectorAll('.gallery-card');
  cards.forEach((card,index)=>{
  const art=card.querySelector('.gallery-art');if(!art)return;const key=Object.keys(covers).find(k=>art.classList.contains(k));const cover=covers[key];if(!cover)return;
- art.innerHTML=cover.svg+'<span class="image-expand" aria-hidden="true">↗</span>';art.classList.add('cream-cover');art.setAttribute('aria-label',cover.alt+(key==='hr'?' — open dashboard':' — open repository'));
+ art.innerHTML=cover.svg+'<span class="image-expand" aria-hidden="true">↗</span>';art.classList.add('cream-cover');art.setAttribute('aria-label',cover.alt+(key==='hr'||key==='sales'?' — open dashboard':' — open repository'));
  card.querySelector('.media-caption').textContent=cover.label;
  if(key==='weather'){
  art.href=repo;art.removeAttribute('download');art.setAttribute('aria-label',cover.alt+' — open repository');card.querySelector('h3').textContent='India Weather Lab';card.querySelector('.gallery-body>p').textContent='Evaluate and correct next-day temperature forecasts for Delhi, Mumbai and Bengaluru.';
