@@ -35,10 +35,7 @@ function start(){
  if(!gallery.querySelector('.sales'))gallery.insertAdjacentHTML('beforeend',`<article class="gallery-card"><a class="gallery-art media-art sales" href="./adventureworks/"></a><p class="media-caption"></p><div class="gallery-body"><div class="section-tag">DATA ANALYTICS · SALES</div><h3>AdventureWorks Sales</h3><p>Explore why resellers generated 73% of revenue but just 4% of gross profit.</p><div class="project-stack"><span>Excel</span><span>SQL</span><span>Python</span></div><details class="case-study"><summary>View details <span>+</span></summary><div class="case-content"><h4>Where did margins fall?</h4><p>Reseller bike sales generated a gross loss of nearly 991,000 across the sample period. Filter by channel and product category to compare performance.</p><a href="./adventureworks/">Explore dashboard ↗</a> <a href="https://github.com/Kirtibhanu07/Kirtibhanu07.github.io/tree/main/adventureworks">Workbook and SQL ↗</a></div></details></div></article>`);
  const salesCard=gallery.querySelector('.sales')?.closest('article');
  const hrCard=gallery.querySelector('.hr')?.closest('article');
- if(movie&&salesCard&&hrCard){
-   movie.after(salesCard);
-   gallery.append(hrCard);
- }
+ if(hrCard&&salesCard)hrCard.after(salesCard);
  const cards=gallery.querySelectorAll('.gallery-card');
  cards.forEach((card,index)=>{
  const art=card.querySelector('.gallery-art');if(!art)return;const key=Object.keys(covers).find(k=>art.classList.contains(k));const cover=covers[key];if(!cover)return;
