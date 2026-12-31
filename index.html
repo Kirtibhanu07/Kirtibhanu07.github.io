@@ -419,7 +419,7 @@ document.addEventListener('DOMContentLoaded',function(){
 #projects .gallery-body{padding:12px!important;gap:6px!important;min-height:0!important;display:flex!important;flex-direction:column!important}
 #projects .gallery-body .section-tag{font-size:9px!important;margin:0!important}
 #projects .gallery-body h3{font-size:17px!important;line-height:1.2!important;margin:0!important}
-#projects .gallery-body>p{font-size:12px!important;line-height:1.35!important;margin:0!important;min-height:0!important;flex:0!important}
+#projects .gallery-body>p{font-size:12px!important;line-height:1.35!important;margin:0!important;min-height:0!important;flex:0 0 auto!important}
 #projects .gallery-body .project-stack{margin:2px 0!important;gap:3px!important}
 #projects .gallery-body .project-stack span{font-size:9px!important;padding:2px 5px!important}
 #projects .gallery-body .case-study{margin-top:auto!important;padding-top:6px!important}
@@ -474,6 +474,13 @@ document.addEventListener('DOMContentLoaded',function(){
 #projects #project-gallery article.gallery-card .gallery-body>.project-stack{position:static!important;inset:auto!important;transform:none!important;flex:none!important;display:flex!important;flex-wrap:wrap!important;height:auto!important;min-height:0!important;margin:0 0 8px!important;gap:4px!important}
 #projects #project-gallery article.gallery-card .gallery-body>.project-stack>span{position:static!important;transform:none!important;white-space:nowrap}
 #projects #project-gallery article.gallery-card .gallery-body{gap:8px!important}
+</style>
+<style id="project-final-flow">
+#projects #project-gallery article.gallery-card .gallery-body{display:flex!important;flex-direction:column!important;gap:10px!important}
+#projects #project-gallery article.gallery-card .gallery-body>p{position:static!important;display:block!important;flex:0 0 auto!important;height:auto!important;min-height:0!important;max-height:none!important;line-height:1.5!important;margin:0!important;overflow:visible!important}
+#projects #project-gallery article.gallery-card .gallery-body>.project-stack{position:static!important;transform:none!important;display:flex!important;flex:0 0 auto!important;flex-wrap:wrap!important;height:auto!important;min-height:0!important;margin:0 0 10px!important;gap:4px!important}
+#projects #project-gallery article.gallery-card .gallery-body>.project-stack>span{position:static!important;transform:none!important;white-space:nowrap}
+#project-detail-dialog[open]{position:fixed!important;inset:0!important;margin:auto!important;transform:none!important;height:fit-content!important;max-height:85dvh!important}
 </style>
 </head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
