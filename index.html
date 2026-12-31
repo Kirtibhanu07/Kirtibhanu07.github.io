@@ -522,7 +522,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 .recognition-grid>.award-feature>.ach-emoji{grid-column:1!important;grid-row:1/4!important;margin:0!important}
 .recognition-grid>.award-feature>.ach-title,.recognition-grid>.award-feature>.ach-sub,.recognition-grid>.award-feature>.award-description{grid-column:2!important;grid-row:auto!important;margin:0!important;text-align:left!important}
 .recognition-grid>.award-feature>.award-description{font-size:14px!important;line-height:1.6!important;color:#a8b3c7!important;max-width:none!important}
-</style><style id="award-mvp-alignment">.award-feature .award-meta-row{display:flex!important;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;width:100%;box-sizing:border-box}.award-meta-row .award-mvp{font:inherit;color:inherit;margin-left:auto;text-align:right}@media(max-width:560px){.award-meta-row .award-mvp{margin-left:0;text-align:left}}</style><style id="award-title-mvp">.award-feature .ach-title.award-meta-row>.award-mvp{font-size:13px!important;font-weight:400!important;color:var(--blue)!important;letter-spacing:normal!important;margin:0 0 0 auto!important;grid-column:auto!important;grid-row:auto!important;text-align:right!important}</style></head>
+</style><style id="award-mvp-alignment">.award-feature .award-meta-row{display:flex!important;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;width:100%;box-sizing:border-box}.award-meta-row .award-mvp{font:inherit;color:inherit;margin-left:auto;text-align:right}@media(max-width:560px){.award-meta-row .award-mvp{margin-left:0;text-align:left}}</style><style id="award-title-mvp">.award-feature .ach-title.award-meta-row>.award-mvp{font-size:13px!important;font-weight:400!important;color:var(--blue)!important;letter-spacing:normal!important;margin:0 0 0 auto!important;grid-column:auto!important;grid-row:auto!important;text-align:right!important}</style><style id="consistent-section-margins">
+body .hero,body section{box-sizing:border-box;max-width:1200px!important;width:100%;padding-left:60px!important;padding-right:60px!important;margin-left:auto!important;margin-right:auto!important}
+body .hero .hero-portrait{border-radius:50%!important;object-fit:cover;object-position:50% 50%;height:auto;aspect-ratio:1}
+body .hero .preview-label{font-family:'Space Grotesk',sans-serif}
+@media(min-width:951px){body .hero .hero-portrait{top:var(--portrait-top,190px)!important;right:60px!important}}
+@media(max-width:950px){body .hero,body section{padding-left:24px!important;padding-right:24px!important}}
+</style></head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
 <div class="blob blob-2"></div>
@@ -559,14 +565,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   <h2 class="section-title">Building intelligence<br><span>from raw data</span></h2>
   <div class="about-grid fade-up">
     <div class="about-text">
-      <p>At <strong>Nielsen</strong>, I specialise in sports media analytics, measuring brand exposure and campaign performance across broadcast, digital and OTT platforms for international clients. My responsibilities include developing client-facing performance reports, building analytical frameworks, validating complex datasets and automating workflows to improve reporting accuracy and operational efficiency.</p>
-      <p>My experience extends across <strong>e-commerce, EdTech and retail</strong>, where I have worked on sales forecasting, inventory optimisation, influencer ROI, consumer behaviour and marketing performance analysis. I enjoy connecting data with business objectives to uncover meaningful insights and support informed decision-making.</p>
-      <p>Beyond business analytics, I work with <strong>Python, data pipelines, ETL processes and machine learning</strong>, exploring applications in recommendation systems, natural language processing and time-series forecasting.</p>
-      <p>I also pursue independent research and analytical projects across recommendation systems, multilingual OCR, rainfall analysis and weather forecasting.</p>
-      <p>Outside my professional work, I enjoy exploring how businesses grow, what influences consumer decisions and how data shapes the world of sports, ecommerce etc. I write about business strategies, marketing, e-commerce and the economics behind everyday industries, combining research with real-world examples.</p>
-      <p>What drives me is curiosity — understanding not just what happened, but why it happened and what could happen next. My long-term goal is to grow as a Data Scientist, applying analytical thinking and machine learning to meaningful business problems.</p>
-      <p><strong>PGP Certified in Data Science · Based in Bengaluru, India.</strong></p>
-    </div>
+<p>At <strong>Nielsen</strong>, I specialise in sports media analytics, measuring brand exposure and campaign performance across broadcast, digital and OTT platforms for international clients. My responsibilities include developing client-facing performance reports, building analytical frameworks, validating complex datasets and automating workflows to improve reporting accuracy and operational efficiency.</p>
+<p>My experience extends across <strong>e-commerce, EdTech and retail</strong>, where I have worked on sales forecasting, inventory optimisation, influencer ROI, consumer behaviour and marketing performance analysis. I enjoy connecting data with business objectives to uncover meaningful insights and support informed decision-making.</p>
+<p>Outside my professional work, I enjoy exploring how businesses grow, what influences consumer decisions and how data shapes the world of sports and e-commerce. I write about business strategies, marketing, e-commerce and the economics behind everyday industries, combining research with real-world examples.</p>
+<p>What drives me is curiosity — understanding not just what happened, but why it happened and what could happen next. My long-term goal is to grow as a Data Scientist, applying analytical thinking and machine learning to meaningful business problems.</p>
+<p>PGP Certified in Data Science · Based in Bengaluru, India.</p>
+</div>
     <div class="competencies">
       <div class="comp-item">
         <div class="comp-icon">📊</div>
@@ -798,5 +802,5 @@ document.addEventListener('DOMContentLoaded',()=>{
   <a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
 </footer>
 
-</body>
+<script>(function(){function alignPortrait(){var h=document.querySelector('.hero'),t=h&&h.querySelector('.hero-tag');if(h&&t)h.style.setProperty('--portrait-top',(t.getBoundingClientRect().top-h.getBoundingClientRect().top)+'px')}window.addEventListener('load',alignPortrait);window.addEventListener('resize',alignPortrait);if(document.fonts)document.fonts.ready.then(alignPortrait);alignPortrait()})();</script></body>
 </html>
