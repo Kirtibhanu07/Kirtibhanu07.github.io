@@ -354,7 +354,7 @@ footer{
 <style id="inventory-highlight-layout">body .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}body .hero-stats>div{min-width:0}body .hero-stats>div:last-child{grid-column:auto}@media(max-width:900px){body .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 22px}}</style>
 
 <style id="mvp-contact-refinement">
-.experience-award{border:0;border-radius:0;background:none;box-shadow:none;padding:0;font:500 13px/1.6 'Space Grotesk',sans-serif;color:#bfd6ed}.experience-award .award-star{color:#d5b77d;font-size:12px;margin-right:5px}
+.experience-award{border:0;border-radius:0;background:none;box-shadow:none;padding:0;font:600 13px/1.6 'Space Grotesk',sans-serif;color:#e8c66b;display:inline-block;margin-left:12px}.experience-award .award-star{color:inherit;font-size:12px;margin-right:5px}
 #contact .contact-inner{background:linear-gradient(135deg,#07101b,#040a12);border:1px solid #253952;box-shadow:inset 0 1px 0 #40648a22,0 20px 60px #0004}
 </style>
 
@@ -528,7 +528,7 @@ body .hero .hero-portrait{border-radius:50%!important;object-fit:cover;object-po
 body .hero .preview-label{font-family:'Space Grotesk',sans-serif}
 @media(min-width:951px){body .hero .hero-portrait{top:var(--portrait-top,190px)!important;right:60px!important}}
 @media(max-width:950px){body .hero,body section{padding-left:24px!important;padding-right:24px!important}}
-</style><style id="impact-exploring">.business-impact-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,32px);margin-top:32px;font-weight:700}.business-impact-title span,.exploring-grid h3{color:var(--cyan)}body .hero .business-impact-title+.hero-stats{margin-top:16px!important}.exploring-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.exploring-grid .skill-card{padding:24px}.exploring-grid h3{font-size:18px;margin-bottom:12px}.exploring-grid p{color:var(--muted);line-height:1.7;font-size:15px}@media(max-width:600px){.exploring-grid{grid-template-columns:1fr}}</style><style id="skills-bands-and-bio">
+</style><style id="impact-heading">.business-impact-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,32px);margin-top:32px;font-weight:700}.business-impact-title span{color:var(--cyan)}body .hero .business-impact-title+.hero-stats{margin-top:16px!important}</style><style id="skills-bands-and-bio">
 body .hero .hero-sub,body .hero .hero-sub p{font-family:'Space Grotesk',sans-serif!important;font-size:16px!important;font-weight:400!important;line-height:1.8!important;color:var(--muted)!important;letter-spacing:normal!important}
 body .hero .hero-sub p{margin:0 0 20px!important}
 body .hero .business-impact-title{font-family:'Space Grotesk',sans-serif!important;font-size:11px!important;font-weight:400!important;letter-spacing:.2em!important;color:var(--cyan)!important;margin-bottom:16px!important}
@@ -558,6 +558,11 @@ body #skills .skill-cat{min-height:2.8em;line-height:1.4}
 body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:950px){body #skills .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:540px){body #skills .skills-grid{grid-template-columns:minmax(0,1fr)!important}body #skills .skill-cat{min-height:0}}
+</style><style id="experience-tech-stack">
+#experience .tl-tech{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;margin-top:18px}
+#experience .tl-tech-label{font:500 10px/1.6 'Space Grotesk',sans-serif;letter-spacing:.12em;color:var(--cyan);white-space:nowrap}
+#experience .tl-tech-tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+#experience .tl-tech-tags>span{font:400 12px/1.5 'Space Grotesk',sans-serif;color:#c5cfdf;background:#192437;border-radius:4px;padding:4px 8px;overflow-wrap:anywhere}
 </style></head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
@@ -582,7 +587,7 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
     Kirti<br>
     <span class="line-2">Bhanu</span>
   </h1>
-  <div class="hero-sub"><p>I’m a Data Analyst II at Nielsen with 3+ years of experience across sports media, e-commerce, EdTech and SaaS. I turn complex datasets into meaningful insights that help businesses understand audiences, measure performance and make better decisions.</p><p>My work spans business intelligence, statistical analysis, data visualisation and workflow automation. Using Python, Excel, Power BI, I build analytical solutions that improve operational efficiency and support data-driven strategies. I also develop client-facing sports performance reports, translating audience measurement, brand exposure and campaign performance data into actionable business insights. I’m particularly interested in the intersection of data science, consumer behaviour, marketing, e-commerce and sports analytics.</p></div>
+  <div class="hero-sub"><p>I’m a Data Analyst II at Nielsen with 3+ years of experience across sports media, e-commerce, EdTech and SaaS. I turn complex datasets into insights that help businesses measure performance and make better decisions.</p><p>Using Python, Excel and Power BI, I build reporting, analytics and automation solutions. My interests lie at the intersection of data science, consumer behaviour, marketing, e-commerce and sports analytics.</p></div>
   <div class="hero-cta"><a href="#projects" class="btn btn-primary">Explore projects <span>↓</span></a><a href="#contact" class="btn btn-ghost">Contact me <span>↓</span></a></div>
   <h2 class="business-impact-title section-tag">BUSINESS IMPACT</h2><div class="hero-stats" id="highlights"><div><strong><span data-count="3">3</span>+</strong><small>Years in data & analytics</small><p class="stat-context">Across sports media, e-commerce, EdTech and SaaS.</p></div><div><strong><span data-count="30">30</span>–<span data-count="50">50</span><em> h</em></strong><small>Analyst hours saved each month</small><p class="stat-context">Through KPI reporting and workflow automation at Nielsen.</p></div><div><strong>~<span data-count="80">80</span>%</strong><small>Less manual QA time at Nielsen</small><p class="stat-context">Approximate reduction through Excel validation macros.</p></div><div><strong>30%</strong><small>Fewer excess stock orders</small><p class="stat-context">Inventory forecasting across 50 SKUs at Markrich Apparel.</p></div></div>
   
@@ -655,6 +660,7 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
         <li>Built KPI dashboards and reporting frameworks that save approximately 30–50 analyst hours per month.</li>
         <li>Developed Excel validation macros that reduce manual QA time by approximately 80%; automated content retrieval from two weeks to minutes.</li>
       </ul>
+      <div class="tl-tech"><span class="tl-tech-label">TECH STACK</span><div class="tl-tech-tags"><span>Python</span><span>Excel / VBA</span><span>Power BI</span><span>KPI reporting</span></div></div>
     </div>
 
     <div class="timeline-item">
@@ -666,6 +672,7 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
         <li>Resolved data conversion, configuration, and functional defects on Student SIS using SQL, SSMS, and log diagnostics.</li>
         <li>Built automation scripts and knowledge-base documentation reducing repeat incidents.</li>
       </ul>
+      <div class="tl-tech"><span class="tl-tech-label">TECH STACK</span><div class="tl-tech-tags"><span>SQL</span><span>SQL Server Management Studio</span><span>Student SIS</span><span>Log diagnostics</span></div></div>
     </div>
 
     <div class="timeline-item">
@@ -677,6 +684,7 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
         <li>Applied sales forecasting models to optimise inventory; conducted KPI-based analysis to improve profitability.</li>
         <li>Tracked data-driven campaigns; monitored ORM metrics to refine customer experience strategies.</li>
       </ul>
+      <div class="tl-tech"><span class="tl-tech-label">TECH STACK</span><div class="tl-tech-tags"><span>Sales forecasting</span><span>KPI reporting</span><span>Inventory analytics</span><span>ORM analytics</span></div></div>
     </div>
 
     <div class="timeline-item">
@@ -689,6 +697,7 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
         <li>40% improvement in customer response rates via chatbot automation and workflow redesign.</li>
         <li>Built analytics infrastructure using Google Analytics, Meta Suite, and Clarity.</li>
       </ul>
+      <div class="tl-tech"><span class="tl-tech-label">TECH STACK</span><div class="tl-tech-tags"><span>Google Analytics</span><span>Meta Business Suite</span><span>Microsoft Clarity</span><span>Chatbot automation</span></div></div>
     </div>
 
     <div class="timeline-item">
@@ -699,9 +708,11 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
       <ul class="tl-bullets">
         <li>Designed Python-based ETL pipelines; reduced query times by 20% through rigorous data validation.</li>
       </ul>
+      <div class="tl-tech"><span class="tl-tech-label">TECH STACK</span><div class="tl-tech-tags"><span>Python</span><span>ETL</span><span>Data validation</span><span>Query optimisation</span></div></div>
     </div>
 
-  <div class="timeline-item"><div class="timeline-dot"></div><div class="tl-meta">Jun 2022 – May 2023 · On-site · Apprenticeship</div><div class="tl-role">Data Scientist Trainee</div><div class="tl-company">TuringMinds.Ai · Bengaluru, India</div><ul class="tl-bullets"><li>Trained XGBoost, Random Forest and K-Means models for classification and predictive analytics tasks.</li><li>Developed NLP and computer vision solutions for speech recognition and image classification.</li><li>Applied statistical analysis and regression to large datasets to generate business insights; placed 2nd in the mid-term hackathon.</li></ul></div>
+  <div class="timeline-item"><div class="timeline-dot"></div><div class="tl-meta">Jun 2022 – May 2023 · On-site · Apprenticeship</div><div class="tl-role">Data Scientist Trainee</div><div class="tl-company">TuringMinds.Ai · Bengaluru, India</div><ul class="tl-bullets"><li>Trained XGBoost, Random Forest and K-Means models for classification and predictive analytics tasks.</li><li>Developed NLP and computer vision solutions for speech recognition and image classification.</li><li>Applied statistical analysis and regression to large datasets to generate business insights; placed 2nd in the mid-term hackathon.</li></ul>
+      <div class="tl-tech"><span class="tl-tech-label">TECH STACK</span><div class="tl-tech-tags"><span>XGBoost</span><span>Random Forest</span><span>K-Means</span><span>NLP</span><span>Computer vision</span><span>Regression</span></div></div></div>
   </div>
 </section>
 
@@ -804,15 +815,6 @@ body #skills .skill-tags .tag{white-space:normal;overflow-wrap:anywhere}
   </div>
 </section>
 
-<section id="exploring">
-
-<h2 class="section-title">What I am exploring<span>.</span></h2>
-<div class="exploring-grid">
-<div class="skill-card"><h3>E-commerce Analytics</h3><p>Demand forecasting, pricing and inventory optimisation.</p></div>
-<div class="skill-card"><h3>Marketing Analytics</h3><p>Consumer behaviour, attribution and campaign effectiveness.</p></div>
-<div class="skill-card"><h3>Sports Analytics</h3><p>Audience measurement, sponsorship valuation and media economics.</p></div>
-<div class="skill-card"><h3>Applied Data Science</h3><p>Predictive modelling, recommendation systems and machine learning.</p></div>
-</div></section>
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-tag">07 / GET IN TOUCH</div>
