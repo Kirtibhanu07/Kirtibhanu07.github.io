@@ -380,6 +380,32 @@ body .hero h1{font-size:clamp(48px,8vw,100px);}
 @media(max-width:900px){.hero-portrait{position:static;width:120px;margin:0 0 24px;}.hero h1{font-size:clamp(44px,10vw,76px)!important;}}
 @media(min-width:901px){.hero h1,.hero-sub{max-width:65%;}}
 </style>
+<style id="unified-project-layout">
+#projects .gallery-toolbar,#projects .gallery-controls{display:none!important}
+#projects .gallery-stage{overflow:visible!important;padding:0!important}
+#projects #project-gallery{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:20px!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;width:100%!important}
+#projects #project-gallery>article{width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;scroll-snap-align:none!important}
+#projects #project-gallery .rain-grid-card{display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden}
+#projects .rain-grid-card .chart-stage{width:100%!important;min-width:0!important;min-height:0!important;padding:10px!important;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center}
+#projects .rain-grid-card #rain-chart svg{width:100%;height:auto;max-height:145px}
+#projects .rain-grid-card .chart-title,#projects .rain-grid-card .chart-caption{font-size:8px!important;gap:4px}
+#projects .rain-grid-card .feature-facts{display:none}
+#writing .writing-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+#writing .writing-card{min-width:0!important;padding:18px!important;overflow-wrap:anywhere}
+#writing .writing-footer{flex-wrap:wrap;gap:6px}
+@media(max-width:950px){#projects #project-gallery,#writing .writing-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){#projects #project-gallery,#writing .writing-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const rain=document.querySelector('#projects .featured-project'),gallery=document.querySelector('#project-gallery');
+ if(!rain||!gallery)return;
+ rain.classList.remove('featured-project','reveal');
+ rain.classList.add('gallery-card','rain-grid-card');
+ const copy=rain.querySelector('.featured-copy');if(copy){copy.classList.remove('featured-copy');copy.classList.add('gallery-body');}
+ gallery.prepend(rain);
+});
+</script>
 </head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
@@ -456,9 +482,9 @@ body .hero h1{font-size:clamp(48px,8vw,100px);}
   </div>
 </section>
 
-<section id="projects"><div class="section-heading"><div><div class="section-tag">// 03 — SELECTED PROJECTS</div><h2 class="section-title">Analysis you can <span>explore.</span></h2></div><p>Real questions. Working tools.<br>A closer look at the data and decisions.</p></div>
+<section id="projects"><div class="section-heading"><div><div class="section-tag">// 03 — SELECTED PROJECTS</div><h2 class="section-title">Projects<span>.</span></h2></div><p>Real questions. Working tools.<br>A closer look at the data and decisions.</p></div>
 <article class="featured-project reveal"><div class="chart-stage"><div class="chart-title"><span>INDIA / ANNUAL RAINFALL</span><span>1901 — 2015</span></div><div id="rain-chart"></div><div class="chart-caption"><span>115 annual observations · millimetres</span><span>Actual dataset / not a forecast</span></div></div><div class="featured-copy"><div class="section-tag">DATA ANALYTICS · TIME SERIES</div><h3>Reading 115 years<br>of rainfall.</h3><p>How much can historical rainfall tell us about the next year? I explored seasonal patterns, unusual years and the limits of different forecasting methods.</p><div class="feature-facts"><div><strong>22</strong><span>forecast configurations</span></div><div><strong>20</strong><span>held-out test years</span></div></div><div class="project-stack"><span>Python</span><span>Statsmodels</span><span>Plotly</span></div><details class="case-study"><summary>View the analysis <span>+</span></summary><div class="case-content"><h4>The approach</h4><p>Chronological validation and expanding-window backtesting, with MAE, RMSE and block-bootstrap uncertainty estimates.</p><h4>What the results showed</h4><p>ARIMA test RMSE was 95.8 mm, 24.2% below a previous-year baseline. Historical mean won validation, with no clear ARIMA advantage over that stronger baseline.</p><a class="project-link" href="https://github.com/Kirtibhanu07/Rainfall_trends/tree/evaluation/chronological-backtesting" target="_blank" rel="noreferrer">Source & evaluation ↗</a></div></details></div></article>
-<div class="gallery-toolbar"><div><h3>More projects</h3><p>Swipe, scroll sideways or use the arrows. Open a card for the full story.</p></div></div><div class="gallery-stage"><div class="gallery-controls"><button id="projects-prev" aria-label="Previous projects" aria-controls="project-gallery">←</button><button id="projects-next" aria-label="Next projects" aria-controls="project-gallery">→</button></div><div class="project-gallery" id="project-gallery" role="region" aria-label="Project gallery, scroll horizontally" tabindex="0"></div></div></section>
+<div class="gallery-toolbar"><div><h3>All projects</h3><p>Open a card for the full story.</p></div></div><div class="gallery-stage"><div class="gallery-controls"><button id="projects-prev" aria-label="Previous projects" aria-controls="project-gallery">←</button><button id="projects-next" aria-label="Next projects" aria-controls="project-gallery">→</button></div><div class="project-gallery" id="project-gallery" role="region" aria-label="All projects" tabindex="0"></div></div></section>
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="section-tag">// 04 — WHERE I'VE WORKED</div>
