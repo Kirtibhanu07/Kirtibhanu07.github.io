@@ -432,6 +432,43 @@ document.addEventListener('DOMContentLoaded',function(){
 #projects #project-gallery .rain-grid-card .project-stack{position:static!important;transform:none!important;flex:none!important;display:flex!important;flex-wrap:wrap!important;margin:0 0 8px!important}
 #projects #project-gallery .rain-grid-card .case-study{margin-top:auto!important}
 </style>
+<style id="project-modal-layout">
+#projects #project-gallery>article{display:flex!important;flex-direction:column!important;align-self:stretch!important;height:auto!important;min-height:0!important}
+#projects #project-gallery .gallery-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;grid-template-rows:none!important;height:auto!important;min-height:0!important;gap:8px!important;padding:12px!important}
+#projects #project-gallery .gallery-body .case-study{margin:auto 0 0!important;padding:0!important;border-top:1px solid #28364b!important;flex:0 0 auto!important}
+#projects #project-gallery .gallery-body .case-study summary{display:flex!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;height:42px!important;min-height:42px!important;padding:0!important;margin:0!important;cursor:pointer}
+#projects #project-gallery .case-study .case-content{display:none!important}
+#project-detail-dialog{box-sizing:border-box;width:min(680px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:1px solid #35465e;border-radius:16px;background:#101522;color:#e2e8f0;padding:28px;font-family:'Space Grotesk',sans-serif;box-shadow:0 20px 80px #0008}
+#project-detail-dialog::backdrop{background:rgba(3,6,14,.8);backdrop-filter:blur(5px)}
+#project-detail-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+#project-detail-dialog h2{font-size:26px;line-height:1.2;margin:0}
+#project-detail-dialog button{background:#19263a;color:#e2e8f0;border:1px solid #35465e;border-radius:8px;min-width:36px;height:36px;cursor:pointer;font-size:22px}
+#project-detail-dialog .modal-content{font-size:15px;line-height:1.65;color:#b7c3d5}
+#project-detail-dialog .modal-content h4{color:#e2e8f0;margin:18px 0 8px}
+#project-detail-dialog .modal-content p{margin:0 0 16px}
+#project-detail-dialog .modal-content a{color:#60a5fa;display:inline-block;margin:8px 12px 0 0}
+#project-detail-dialog .modal-content img{max-width:100%;height:auto;border-radius:8px}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const gallery=document.querySelector('#project-gallery');if(!gallery)return;
+ const dialog=document.createElement('dialog');dialog.id='project-detail-dialog';dialog.setAttribute('aria-labelledby','project-dialog-title');
+ dialog.innerHTML='<header><h2 id="project-dialog-title"></h2><button type="button" aria-label="Close project details">×</button></header><div class="modal-content"></div>';
+ document.body.append(dialog);
+ let trigger=null,oldOverflow='';
+ dialog.querySelector('button').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
+ dialog.addEventListener('close',()=>{document.body.style.overflow=oldOverflow;trigger?.focus();});
+ gallery.addEventListener('click',e=>{
+ const summary=e.target.closest('.case-study summary');if(!summary)return;
+ const card=summary.closest('article'),detail=summary.parentElement,content=detail.querySelector('.case-content');if(!card||!content)return;
+ e.preventDefault();detail.open=false;trigger=summary;
+ dialog.querySelector('h2').textContent=card.querySelector('h3')?.textContent||'Project details';
+ dialog.querySelector('.modal-content').replaceChildren(...Array.from(content.childNodes,n=>n.cloneNode(true)));
+ oldOverflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';dialog.querySelector('button').focus();
+ });
+});
+</script>
 </head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
