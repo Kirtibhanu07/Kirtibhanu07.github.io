@@ -500,7 +500,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  new MutationObserver(update).observe(gallery,{childList:true,subtree:true,characterData:true});update();
 });
 </script>
-<style id="certification-row">.certification-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch}.certification-grid .ach-card{min-width:0;overflow-wrap:anywhere}@media(max-width:950px){.certification-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:560px){.certification-grid{grid-template-columns:1fr!important}}</style></head>
+<style id="certification-row">
+.ach-grid.recognition-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+.ach-grid.recognition-grid>.award-feature{grid-column:1/-1!important}
+.ach-grid.certification-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:stretch!important}
+.ach-grid.recognition-grid>.ach-card,.ach-grid.certification-grid>.ach-card{min-width:0!important;overflow-wrap:anywhere;box-sizing:border-box}
+.ach-grid.certification-grid>.ach-card{grid-column:auto!important;padding-inline:16px!important}
+@media(max-width:950px){.ach-grid.certification-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.ach-grid.recognition-grid,.ach-grid.certification-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style></head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
 <div class="blob blob-2"></div>
@@ -701,7 +709,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section>
   <div class="section-tag">// 06 — RECOGNITION</div>
   <h2 class="section-title">Achievements<span>.</span></h2>
-  <div class="ach-grid fade-up certification-grid">
+  <div class="ach-grid fade-up recognition-grid">
     <div class="ach-card award-feature"><div class="ach-emoji" aria-hidden="true">🥇</div><div class="ach-title">Excellence Award</div><div class="ach-sub">Nielsen · Q3 2026</div></div>
     <div class="ach-card award-feature"><div class="ach-emoji" aria-hidden="true">🏆</div><div class="ach-title">MVP of the Quarter</div><div class="ach-sub">Nielsen · Q2 2026</div><p>Most Valuable Player Award</p></div>
     <div class="ach-card">
@@ -723,7 +731,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   <div style="margin-top:40px;">
     <div class="section-tag" style="margin-bottom:24px;">CERTIFICATIONS</div>
-    <div class="ach-grid fade-up" style="grid-template-columns:repeat(3,1fr);">
+    <div class="ach-grid fade-up certification-grid">
       <div class="ach-card">
         <div class="ach-emoji">📜</div>
         <div class="ach-title">PGP — Computational Data Science</div>
