@@ -516,7 +516,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 #contact .c-link{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){#contact .contact-inner{grid-template-columns:minmax(0,1fr);gap:24px}}
 </style>
-</head>
+<style id="award-description-layout">
+.recognition-grid{min-width:0}
+.recognition-grid>.award-feature{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:6px 20px!important;align-items:center!important;text-align:left!important;padding:24px!important}
+.recognition-grid>.award-feature>.ach-emoji{grid-column:1!important;grid-row:1/4!important;margin:0!important}
+.recognition-grid>.award-feature>.ach-title,.recognition-grid>.award-feature>.ach-sub,.recognition-grid>.award-feature>.award-description{grid-column:2!important;grid-row:auto!important;margin:0!important;text-align:left!important}
+.recognition-grid>.award-feature>.award-description{font-size:14px!important;line-height:1.6!important;color:#a8b3c7!important;max-width:none!important}
+</style></head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
 <div class="blob blob-2"></div>
@@ -718,8 +724,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="section-tag">// 06 — RECOGNITION</div>
   <h2 class="section-title">Achievements<span>.</span></h2>
   <div class="ach-grid fade-up recognition-grid">
-    <div class="ach-card award-feature"><div class="ach-emoji" aria-hidden="true">🥇</div><div class="ach-title">Excellence Award</div><div class="ach-sub">Nielsen · Q3 2026</div></div>
-    <div class="ach-card award-feature"><div class="ach-emoji" aria-hidden="true">🏆</div><div class="ach-title">MVP of the Quarter</div><div class="ach-sub">Nielsen · Q2 2026</div><p>Most Valuable Player Award</p></div>
+    <div class="ach-card award-feature"><div class="ach-emoji" aria-hidden="true">🥇</div><div class="ach-title">Excellence Award</div><div class="ach-sub">Nielsen · Q3 2026 · Nov 2026</div><p class="award-description">Recognised for outstanding performance and lasting contributions to the Media Evaluation team.</p></div>
+    <div class="ach-card award-feature"><div class="ach-emoji" aria-hidden="true">🏆</div><div class="ach-title">Silver Award — MVP of the Quarter</div><div class="ach-sub">Nielsen · Q2 2026 · Aug 2026</div><p class="award-description">Recognised for exceptional execution, innovative automation and collaborative excellence, demonstrating speed and agility.</p></div>
     <div class="ach-card">
       <div class="ach-emoji">🥈</div>
       <div class="ach-title">2nd Place — PGP Hackathon</div>
