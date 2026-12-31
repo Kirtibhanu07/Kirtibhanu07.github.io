@@ -1,0 +1,32 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Who should we win back? · Kirti Bhanu</title>
+<style>
+body{margin:auto;max-width:1080px;padding:4vw;background:#faf8ef;color:#152e35;font:17px/1.55 system-ui}nav,header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}a{color:inherit}small,nav,select{font:600 13px monospace;letter-spacing:.05em}h1{font-size:clamp(42px,7vw,90px);line-height:1;letter-spacing:-.06em;margin:.28em 0}h2{font-size:30px;letter-spacing:-.04em;margin:0}section{border-top:1px solid #afbab3;padding:32px 0}p{max-width:760px}article{background:#103939;color:#edffd7;padding:4%;margin:32px 0}b{display:block;font-size:clamp(26px,4vw,46px);letter-spacing:-.04em;color:#ccfa83}select{background:transparent;color:inherit;padding:10px;border-radius:8px}.scroll{overflow:auto}table{width:100%;border-spacing:3px;font:14px monospace;white-space:nowrap}td,th{padding:9px;text-align:right}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#faf8ef}th{font-size:12px}td{background:#eaece1}tr:hover td{outline:1px solid #16817d}#heat td{font-size:12px;padding:6px}strong{color:#007566}
+</style>
+<nav><a href="../">← KIRTI BHANU</a><a href="https://github.com/Kirtibhanu07/Kirtibhanu07.github.io/tree/main/customer-retention-analytics">SOURCE & METHODS ↗</a></nav>
+<br><br><small>RETAIL ANALYTICS / DEC 2009 – NOV 2011</small>
+<h1>Who should we win back?</h1>
+<p>Of the retailer’s top spenders, <strong>216 went more than 90 days without ordering.</strong> They previously spent £1.57m across the two-year window. How should a marketing team decide whom to contact first?</p>
+<article><header><div><b>5,850</b>Identified buyers</div><div><b>71.8%</b>Ordered twice or more</div><div><b>77%</b>Sales from the top fifth</div></header></article>
+<section><header><h2>01 / Find the audience</h2><select aria-label="Segmentation method" id="method"><option value="segments">RFM segments</option><option value="clusters">K-means clusters</option></select></header>
+<p id="note"></p><div class="scroll"><table id="groups"></table></div>
+<p>Start with the 216 inactive high spenders. Their median order count was eight. Randomly split eligible buyers between a reorder reminder and a holdout. Compare 30-day gross sales per assigned buyer and report uncertainty before expanding the campaign.</p></section>
+<section><header><h2>02 / When do buyers return?</h2><select id="period" aria-label="Months after first order"><option>6</option><option>12</option><option>23</option></select></header>
+<p>Each row groups buyers by first observed purchase. M1 shows the share who ordered the next calendar month. Darker cells mean more returned. Blank cells fall outside the study.</p>
+<div class="scroll"><table id="heat"></table></div>
+<p>The first row may include established buyers. For a cleaner comparison, look at later cohorts over the same number of months. <a href="retention.csv" download>Download cohort table ↓</a></p></section>
+<section><h2>03 / Does a model help?</h2><p>On 5,249 buyers observed before September 2011, logistic regression ranked 90-day inactivity risk with a <strong>ROC AUC of 0.785</strong>. Days since last order alone scored 0.762. The small gain warrants a campaign test before adopting the model.</p>
+<p>Inactivity is temporary for some buyers. Purchase records cannot tell us why someone stopped ordering or whether a reminder would change their decision.</p></section>
+<small>Adapted from Daqing Chen, <a href="https://doi.org/10.24432/C5CG6D">UCI Online Retail II</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Gross GBP before returns, identified buyers only.</small>
+<script src="results.js"></script><script>
+const el=id=>document.getElementById(id)
+function title(labels){return '<tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>'}
+function render(){
+ const key=el('method').value
+ el('note').textContent=key==='segments'?'Active buyers ordered in the last 90 days. Regulars placed at least five orders. High value means the top fifth by gross spend. Days and orders are medians.':'Four groups based on standardized log recency, order count and spend. Cluster IDs are arbitrary. Days and orders are medians.'
+ el('groups').innerHTML=title(['Group','Buyers','Gross GBP','Days since order','Orders'])+data[key].map(r=>'<tr>'+r.map((x,i)=>'<td style="'+(i===2?'background:linear-gradient(90deg,#b3e6cf '+100*x/data.gross+'%,#eaece1 0)':'')+'">'+x.toLocaleString('en-GB')+'</td>').join('')+'</tr>').join('')
+ const m=+el('period').value
+ el('heat').innerHTML=title(['First order','Buyers',...Array.from({length:m},(_,i)=>'M'+(i+1))])+data.rows.map(([date,n,...rates])=>'<tr><td>'+date+'</td><td>'+n+'</td>'+rates.slice(0,m).map(x=>'<td style="background:hsl(170 48% '+Math.max(20,96-x*1.55)+'%);color:'+(x>28?'white':'#102f32')+'">'+x+'%</td>').join('')+'</tr>').join('')
+}
+el('period').onchange=el('method').onchange=render
+render()
+</script></html>
