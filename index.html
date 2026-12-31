@@ -488,14 +488,18 @@ document.addEventListener('DOMContentLoaded',function(){
 #projects .rain-source-arrow:hover,#projects .rain-source-arrow:focus-visible{background:#2563eb;color:#fff}
 #projects .rain-grid-card .chart-title{padding-right:34px}
 </style>
-<style id="blog-original-covers">
-#writing .writing-card{padding:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:0!important}
-#writing .writing-card .blog-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;flex:0 0 auto;border-bottom:1px solid #28364b}
-#writing .writing-card .writing-meta{margin:16px 16px 8px!important}
-#writing .writing-card .writing-title{margin:0 16px 10px!important}
-#writing .writing-card .writing-desc{margin:0 16px 16px!important}
-#writing .writing-card .writing-footer{margin:auto 16px 16px!important;padding-top:12px}
+<style id="full-project-title-layout">
+@media(min-width:951px){#projects #project-gallery .gallery-body h3{min-height:3.6em!important;flex:0 0 auto!important;overflow-wrap:anywhere}}
 </style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const gallery=document.querySelector('#project-gallery');if(!gallery)return;
+ const names={movies:'FrameLight · Personalized Movie Discovery',ocr:'Multilingual Tesseract Document Reader',flow:'YouTube Data Engineering & Analytics Automation',weather:'India Temperature Forecast',hr:'Employee Attrition',sales:'AdventureWorks Sales and Profitability'};
+ const links={movies:'https://github.com/Kirtibhanu07/FrameLight-Recommendation-System/tree/feature/personalized-lightgcn',ocr:'https://github.com/Kirtibhanu07/Multilingual-Intelligent-Document-Processing-NLP-Pipeline/tree/feature/tesseract-evaluation'};
+ function update(){for(const [key,name] of Object.entries(names)){const art=gallery.querySelector('.gallery-art.'+key),card=art?.closest('article'),h=card?.querySelector('h3');if(!h)continue;if(h.textContent!==name)h.textContent=name;if(links[key]){if(art.href!==links[key])art.href=links[key];for(const a of card.querySelectorAll('.case-content a'))if(a.href.includes('github.com/Kirtibhanu07/')&&a.href!==links[key])a.href=links[key];}}}
+ new MutationObserver(update).observe(gallery,{childList:true,subtree:true,characterData:true});update();
+});
+</script>
 </head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
@@ -573,7 +577,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 
 <section id="projects"><div class="section-heading"><div><div class="section-tag">// 03 — SELECTED PROJECTS</div><h2 class="section-title">Projects<span>.</span></h2></div><p>Real questions. Working tools.<br>A closer look at the data and decisions.</p></div>
-<article class="featured-project reveal"><div class="chart-stage"><a class="rain-source-arrow" href="https://github.com/Kirtibhanu07/Rainfall_trends/tree/evaluation/chronological-backtesting" target="_blank" rel="noopener noreferrer" aria-label="View Rainfall Analysis source on GitHub" title="View source on GitHub">↗</a><div class="chart-title"><span>INDIA / ANNUAL RAINFALL</span><span>1901 — 2015</span></div><div id="rain-chart"></div><div class="chart-caption"><span>115 annual observations · millimetres</span><span>Actual dataset / not a forecast</span></div></div><div class="featured-copy"><div class="section-tag">DATA ANALYTICS · TIME SERIES</div><h3>Rainfall Analysis</h3><p>115 years of rainfall trends, anomalies and forecasting evaluation.</p><div class="feature-facts"><div><strong>22</strong><span>forecast configurations</span></div><div><strong>20</strong><span>held-out test years</span></div></div><div class="project-stack"><span>Python</span><span>Statsmodels</span><span>Plotly</span></div><details class="case-study"><summary>View the analysis <span>+</span></summary><div class="case-content"><h4>The approach</h4><p>Chronological validation and expanding-window backtesting, with MAE, RMSE and block-bootstrap uncertainty estimates.</p><h4>What the results showed</h4><p>ARIMA test RMSE was 95.8 mm, 24.2% below a previous-year baseline. Historical mean won validation, with no clear ARIMA advantage over that stronger baseline.</p><a class="project-link" href="https://github.com/Kirtibhanu07/Rainfall_trends/tree/evaluation/chronological-backtesting" target="_blank" rel="noreferrer">Source & evaluation ↗</a></div></details></div></article>
+<article class="featured-project reveal"><div class="chart-stage"><a class="rain-source-arrow" href="https://github.com/Kirtibhanu07/Rainfall-Forecasting-and-Statistical-Modeling/tree/evaluation/chronological-backtesting" target="_blank" rel="noopener noreferrer" aria-label="View Rainfall Analysis source on GitHub" title="View source on GitHub">↗</a><div class="chart-title"><span>INDIA / ANNUAL RAINFALL</span><span>1901 — 2015</span></div><div id="rain-chart"></div><div class="chart-caption"><span>115 annual observations · millimetres</span><span>Actual dataset / not a forecast</span></div></div><div class="featured-copy"><div class="section-tag">DATA ANALYTICS · TIME SERIES</div><h3>Rainfall Trends Visualization, Anomaly Detection &amp; Forecasting</h3><p>115 years of rainfall trends, anomalies and forecasting evaluation.</p><div class="feature-facts"><div><strong>22</strong><span>forecast configurations</span></div><div><strong>20</strong><span>held-out test years</span></div></div><div class="project-stack"><span>Python</span><span>Statsmodels</span><span>Plotly</span></div><details class="case-study"><summary>View the analysis <span>+</span></summary><div class="case-content"><h4>The approach</h4><p>Chronological validation and expanding-window backtesting, with MAE, RMSE and block-bootstrap uncertainty estimates.</p><h4>What the results showed</h4><p>ARIMA test RMSE was 95.8 mm, 24.2% below a previous-year baseline. Historical mean won validation, with no clear ARIMA advantage over that stronger baseline.</p><a class="project-link" href="https://github.com/Kirtibhanu07/Rainfall-Forecasting-and-Statistical-Modeling/tree/evaluation/chronological-backtesting" target="_blank" rel="noreferrer">Source & evaluation ↗</a></div></details></div></article>
 <div class="gallery-toolbar"><div><h3>All projects</h3><p>Open a card for the full story.</p></div></div><div class="gallery-stage"><div class="gallery-controls"><button id="projects-prev" aria-label="Previous projects" aria-controls="project-gallery">←</button><button id="projects-next" aria-label="Next projects" aria-controls="project-gallery">→</button></div><div class="project-gallery" id="project-gallery" role="region" aria-label="All projects" tabindex="0"></div></div></section>
 <!-- EXPERIENCE -->
 <section id="experience">
@@ -650,7 +654,6 @@ document.addEventListener('DOMContentLoaded',function(){
   <h2 class="section-title">From the blog<span>.</span></h2>
   <div class="writing-grid fade-up">
     <a class="writing-card" href="https://medium.com/@kirtib.bhanu39/the-science-behind-keeping-blinkits-shelves-full-812740f96d04" target="_blank" rel="noopener noreferrer">
-<img class="blog-cover" src="https://cdn-images-1.medium.com/max/1600/1*vM37nkQ9R26EpxtfT9FW5Q.png" alt="" loading="lazy" decoding="async" width="640" height="360">
       <div class="writing-meta">E-commerce · Inventory Analytics · 8 min read</div>
       <div class="writing-title">Why Selling Out Isn’t Always Good for Business</div>
       <div class="writing-desc">What can smaller businesses learn from Blinkit, Flipkart and Swiggy Instamart? Explore why accurate forecasts do not always lead to profitable inventory decisions, how stockouts conceal demand, and how safety stock and replenishment rules can help balance availability against excess inventory.</div>
@@ -658,7 +661,6 @@ document.addEventListener('DOMContentLoaded',function(){
     </a>
     
     <a class="writing-card" href="https://medium.com/@kirtib.bhanu39/claude-vs-gemini-a-comparative-anatomy-of-how-two-frontier-models-fail-differently-7f24aeef819f" target="_blank">
-<img class="blog-cover" src="https://miro.medium.com/v2/resize:fit:1358/format:webp/1*NgTYhFp0EAuLC-TbFhwCQA.jpeg" alt="" loading="lazy" decoding="async" width="640" height="360">
   
       <div class="writing-meta">AI · LLM · Data Science · 8 min read</div>
       <div class="writing-title">Claude vs Gemini: A Comparative Anatomy of How Two Frontier Models Fail Differently</div>
@@ -670,7 +672,6 @@ document.addEventListener('DOMContentLoaded',function(){
   </a>
 
     <a class="writing-card" href="https://medium.com/@kirtib.bhanu39/the-48-390-crore-coin-toss-how-ipl-broadcast-rights-actually-work-ecf8ecff7f01" target="_blank">
-<img class="blog-cover" src="https://miro.medium.com/v2/resize:fit:1358/format:webp/1*Gb2zy4cuEojtt6csGZXA0Q.png" alt="" loading="lazy" decoding="async" width="640" height="360">
       <div class="writing-meta">Sports · Media · Analytics · 3 min read</div>
       <div class="writing-title">The ₹48,390 Crore Coin Toss: How IPL Broadcast Rights Actually Work</div>
       <div class="writing-desc">In 2022, a five-year contract to broadcast cricket matches sold for ₹48,390 crore — more than the GDP of several small nations. Here's how the money actually flows, who pays whom, and why your streaming app changed last year.</div>
@@ -681,7 +682,6 @@ document.addEventListener('DOMContentLoaded',function(){
     </a>
 
     <a class="writing-card" href="https://medium.com/@kirtib.bhanu39/the-118-crore-seven-hour-hustle-how-broadcasters-actually-make-money-5c62ad9e84b3" target="_blank">
-<img class="blog-cover" src="https://miro.medium.com/v2/resize:fit:1358/format:webp/ab32eb8461142e4884d537415df41ea7072e7447c63d9235e135dc2b6dfb3a94" alt="" loading="lazy" decoding="async" width="640" height="360">
       <div class="writing-meta">Sports · Advertising · Media · 6 min read</div>
       <div class="writing-title">The ₹118 Crore Seven-Hour Hustle: How Broadcasters Actually Make Money</div>
       <div class="writing-desc">₹118 crore per match. ₹2.8 crore every ten minutes. This is not television production — it is inventory management at industrial scale. A deep dive into ad economics, sponsorship pyramids, and why India vs. Pakistan is a financial instrument.</div>
