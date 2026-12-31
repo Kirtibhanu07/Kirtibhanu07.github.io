@@ -406,6 +406,26 @@ document.addEventListener('DOMContentLoaded',function(){
  gallery.prepend(rain);
 });
 </script>
+<style id="compact-project-overview">
+@media(min-width:951px){
+#projects{padding-top:48px!important;padding-bottom:48px!important}
+#projects .section-heading{margin-bottom:18px!important}
+#projects .section-title{margin-bottom:0!important}
+#projects #project-gallery{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;gap:14px!important}
+#projects #project-gallery>article{flex:0 0 calc((100% - 42px)/4)!important;min-width:0!important;max-width:calc((100% - 42px)/4)!important}
+#projects .gallery-art,#projects .rain-grid-card .chart-stage{aspect-ratio:16/9!important;height:auto!important;min-height:0!important}
+#projects .rain-grid-card #rain-chart svg{max-height:95px!important}
+#projects .media-caption{display:none!important}
+#projects .gallery-body{padding:12px!important;gap:6px!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+#projects .gallery-body .section-tag{font-size:9px!important;margin:0!important}
+#projects .gallery-body h3{font-size:17px!important;line-height:1.2!important;margin:0!important}
+#projects .gallery-body>p{font-size:12px!important;line-height:1.35!important;margin:0!important;min-height:0!important;flex:0!important}
+#projects .gallery-body .project-stack{margin:2px 0!important;gap:3px!important}
+#projects .gallery-body .project-stack span{font-size:9px!important;padding:2px 5px!important}
+#projects .gallery-body .case-study{margin-top:auto!important;padding-top:6px!important}
+#projects .gallery-body .case-study summary{font-size:11px!important;padding:6px 0!important;min-height:0!important}
+}
+</style>
 </head>
 <body><a class="skip-link" href="#projects">Skip to projects</a>
 <div class="blob blob-1"></div>
@@ -483,7 +503,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 
 <section id="projects"><div class="section-heading"><div><div class="section-tag">// 03 — SELECTED PROJECTS</div><h2 class="section-title">Projects<span>.</span></h2></div><p>Real questions. Working tools.<br>A closer look at the data and decisions.</p></div>
-<article class="featured-project reveal"><div class="chart-stage"><div class="chart-title"><span>INDIA / ANNUAL RAINFALL</span><span>1901 — 2015</span></div><div id="rain-chart"></div><div class="chart-caption"><span>115 annual observations · millimetres</span><span>Actual dataset / not a forecast</span></div></div><div class="featured-copy"><div class="section-tag">DATA ANALYTICS · TIME SERIES</div><h3>Reading 115 years<br>of rainfall.</h3><p>How much can historical rainfall tell us about the next year? I explored seasonal patterns, unusual years and the limits of different forecasting methods.</p><div class="feature-facts"><div><strong>22</strong><span>forecast configurations</span></div><div><strong>20</strong><span>held-out test years</span></div></div><div class="project-stack"><span>Python</span><span>Statsmodels</span><span>Plotly</span></div><details class="case-study"><summary>View the analysis <span>+</span></summary><div class="case-content"><h4>The approach</h4><p>Chronological validation and expanding-window backtesting, with MAE, RMSE and block-bootstrap uncertainty estimates.</p><h4>What the results showed</h4><p>ARIMA test RMSE was 95.8 mm, 24.2% below a previous-year baseline. Historical mean won validation, with no clear ARIMA advantage over that stronger baseline.</p><a class="project-link" href="https://github.com/Kirtibhanu07/Rainfall_trends/tree/evaluation/chronological-backtesting" target="_blank" rel="noreferrer">Source & evaluation ↗</a></div></details></div></article>
+<article class="featured-project reveal"><div class="chart-stage"><div class="chart-title"><span>INDIA / ANNUAL RAINFALL</span><span>1901 — 2015</span></div><div id="rain-chart"></div><div class="chart-caption"><span>115 annual observations · millimetres</span><span>Actual dataset / not a forecast</span></div></div><div class="featured-copy"><div class="section-tag">DATA ANALYTICS · TIME SERIES</div><h3>Rainfall Analysis</h3><p>115 years of rainfall trends, anomalies and forecasting evaluation.</p><div class="feature-facts"><div><strong>22</strong><span>forecast configurations</span></div><div><strong>20</strong><span>held-out test years</span></div></div><div class="project-stack"><span>Python</span><span>Statsmodels</span><span>Plotly</span></div><details class="case-study"><summary>View the analysis <span>+</span></summary><div class="case-content"><h4>The approach</h4><p>Chronological validation and expanding-window backtesting, with MAE, RMSE and block-bootstrap uncertainty estimates.</p><h4>What the results showed</h4><p>ARIMA test RMSE was 95.8 mm, 24.2% below a previous-year baseline. Historical mean won validation, with no clear ARIMA advantage over that stronger baseline.</p><a class="project-link" href="https://github.com/Kirtibhanu07/Rainfall_trends/tree/evaluation/chronological-backtesting" target="_blank" rel="noreferrer">Source & evaluation ↗</a></div></details></div></article>
 <div class="gallery-toolbar"><div><h3>All projects</h3><p>Open a card for the full story.</p></div></div><div class="gallery-stage"><div class="gallery-controls"><button id="projects-prev" aria-label="Previous projects" aria-controls="project-gallery">←</button><button id="projects-next" aria-label="Next projects" aria-controls="project-gallery">→</button></div><div class="project-gallery" id="project-gallery" role="region" aria-label="All projects" tabindex="0"></div></div></section>
 <!-- EXPERIENCE -->
 <section id="experience">
